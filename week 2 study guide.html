@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 2 Study Guide: Heart-Brain Coherence</title>
+    <style>
+        /* CSS Variables - Brand Colors */
+        :root {
+            --brand-dark: #1B365D;
+            --brand-blue: #407EC9;
+            --brand-light-blue: #8BD3E6;
+            --brand-teal: #6DCDB8;
+            --brand-yellow: #F1B434;
+            --brand-pink: #E06287;
+            --brand-gray: #E6E7E8;
+            --bg-gradient: linear-gradient(135deg, #fdfdfd 0%, var(--brand-gray) 100%);
+        }
+
+        /* Base & Typography */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg-gradient);
+            color: var(--brand-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        h1 { font-size: 3rem; margin-bottom: 0.2em; color: var(--brand-dark); }
+        h2 { font-size: 2rem; color: var(--brand-blue); border-bottom: 2px solid var(--brand-light-blue); padding-bottom: 10px;}
+        h3 { font-size: 1.4rem; color: var(--brand-pink); }
+
+        /* Layout & Glassmorphism */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Default Light Glass Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            border-radius: 24px;
+            box-shadow: 0 16px 40px rgba(27, 54, 93, 0.08);
+            padding: 40px;
+            margin-bottom: 40px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        /* Dark Navy Glass Card for Header */
+        .navy-glass {
+            background: rgba(27, 54, 93, 0.85); /* #1B365D with 85% opacity */
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 24px;
+            box-shadow: 0 16px 40px rgba(27, 54, 93, 0.2);
+            padding: 50px 40px;
+            margin-bottom: 40px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        
+        .navy-glass h1 {
+            color: #ffffff;
+        }
+
+        .navy-glass .subtitle {
+            color: var(--brand-light-blue);
+        }
+
+        .visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Header / Logo */
+        .brand-logo {
+            width: 350px;
+            max-width: 90%;
+            height: auto;
+            margin: 0 auto 30px;
+            display: block;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--brand-teal);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Grids for Tables/Lists */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .info-box {
+            background: rgba(255,255,255, 0.5);
+            border-radius: 16px;
+            padding: 20px;
+            border-left: 4px solid var(--brand-light-blue);
+        }
+
+        .info-box.teal { border-left-color: var(--brand-teal); }
+        .info-box.yellow { border-left-color: var(--brand-yellow); }
+        .info-box.pink { border-left-color: var(--brand-pink); }
+
+        /* Interactive Breathing Circle */
+        .breathing-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 40px 0;
+        }
+
+        .circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--brand-light-blue) 0%, var(--brand-blue) 100%);
+            box-shadow: 0 0 30px rgba(64, 126, 201, 0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            transition: transform 5s ease-in-out;
+        }
+
+        .circle.inhale { transform: scale(1.5); }
+        .circle.exhale { transform: scale(1); }
+
+        .btn {
+            margin-top: 30px;
+            background: var(--brand-blue);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+        
+        .btn:hover {
+            background: var(--brand-dark);
+            transform: scale(1.05);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .grid-2 { grid-template-columns: 1fr; }
+            h1 { font-size: 2.2rem; }
+            .glass-card, .navy-glass { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <header class="navy-glass visible">
+            <img src="https://brainnovationnetwork.com/wp-content/uploads/2025/05/Asset-1@2x.png" alt="Brainnovation Network Logo" class="brand-logo">
+            
+            <div class="subtitle">Week 2 Study Guide • Beginner Friendly</div>
+            <h1>Heart-Brain Coherence</h1>
+        </header>
+
+        <section class="glass-card">
+            <h2>What is Heart-Brain Coherence?</h2>
+            <p>Heart-brain coherence is a state of synchronization between your heart, brain, and nervous system.</p>
+            <p>When you're in coherence, your heart rhythm becomes smooth and orderly — which has a powerful ripple effect on your emotions, thinking, and physical health.</p>
+            <p><em>Think of it like two musicians playing in sync. When the heart and brain are "in tune," everything runs more smoothly.</em></p>
+        </section>
+
+        <section class="glass-card">
+            <h2>How the Heart & Brain Talk to Each Other</h2>
+            <p>The heart isn't just a pump — it has its own nervous system and sends MORE signals to the brain than the brain sends to it. Here are the 4 key communication pathways:</p>
+            <div class="grid-4">
+                <div class="info-box">
+                    <strong>Neurological</strong><br>
+                    Sends more signals UP to the brain than the brain sends down.
+                </div>
+                <div class="info-box pink">
+                    <strong>Electromagnetic</strong><br>
+                    Creates the body's strongest electromagnetic field, influencing brainwaves and even the people around you.
+                </div>
+                <div class="info-box yellow">
+                    <strong>Hormonal</strong><br>
+                    Releases oxytocin (the "love hormone"), which regulates emotions.
+                </div>
+                <div class="info-box teal">
+                    <strong>Biochemical</strong><br>
+                    Heart rate patterns (HRV) directly impact the autonomic nervous system, affecting stress and relaxation.
+                </div>
+            </div>
+        </section>
+
+        <section class="glass-card">
+            <h2>Understanding Heart Rate Variability (HRV)</h2>
+            <p>HRV = the variation in time between your heartbeats. A healthy heart does NOT beat like a metronome — it naturally speeds up and slows down. This flexibility is a sign of resilience.</p>
+            
+            <div class="grid-2">
+                <div class="info-box teal">
+                    <strong>✓ HIGH HRV (Coherent)</strong><br>
+                    Smooth, wave-like rhythm. <br>
+                    <em>= Calm, focused, resilient</em>
+                </div>
+                <div class="info-box pink">
+                    <strong>✗ LOW HRV (Incoherent)</strong><br>
+                    Erratic, irregular rhythm. <br>
+                    <em>= Stressed, anxious, foggy</em>
+                </div>
+            </div>
+        </section>
+
+        <section class="glass-card">
+            <h2>Why It Matters for Brain Health</h2>
+            <div class="grid-2">
+                <div>
+                    <h3>1. Reduces Stress & Cortisol</h3>
+                    <p>Chronic stress damages the hippocampus (memory center). Coherence shifts the brain out of fight-or-flight, reducing cortisol and boosting DHEA.</p>
+                    
+                    <h3>2. Sharpens Thinking</h3>
+                    <p>Coherent heart rhythms improve blood flow to the brain and support neuroplasticity — the brain's ability to form new connections.</p>
+                    
+                    <h3>3. Stabilizes Emotions</h3>
+                    <p>Coherence activates brain regions for emotional balance (amygdala & prefrontal cortex) and boosts serotonin, oxytocin & dopamine.</p>
+                </div>
+                <div>
+                    <h3>4. Protects Long-Term</h3>
+                    <p>Reduces inflammation linked to Alzheimer's and Parkinson's, supporting cognitive longevity.</p>
+                    
+                    <h3>5. Improves Sleep</h3>
+                    <p>Activates the parasympathetic nervous system for deep, restorative sleep — essential for the brain's waste-clearing process (glymphatic system).</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="glass-card">
+            <h2>How to Achieve Coherence: 3 Core Steps</h2>
+            
+            <div class="info-box" style="margin-bottom: 20px;">
+                <strong>Step 1: Heart-Focused Breathing</strong><br>
+                Breathe in for 5 seconds. Breathe out for 5 seconds. Keep your attention on your heart area. This shifts your nervous system into a calm, parasympathetic state.
+            </div>
+            
+            <div class="info-box yellow" style="margin-bottom: 20px;">
+                <strong>Step 2: Activate a Positive Emotion</strong><br>
+                While breathing, recall a memory that brings you joy, gratitude, or love. Feel it as if it's happening now. Gratitude is especially powerful for achieving coherence!
+            </div>
+
+            <div class="info-box teal">
+                <strong>Step 3: Set an Intention & Visualize</strong><br>
+                Visualize your heart and brain working together in harmony. Set a clear intention — calmness, clarity, or resilience. Maintain this state for 3–5 minutes.
+            </div>
+
+            <div class="breathing-container">
+                <div class="circle" id="breathCircle">Ready</div>
+                <button class="btn" id="breathBtn">Start Breathing Exercise</button>
+            </div>
+        </section>
+
+        <section class="glass-card">
+            <h2>Key Terms & Quick Recap</h2>
+            <ul style="margin-bottom: 30px;">
+                <li><strong>ANS:</strong> Autonomic Nervous System — controls involuntary functions like heart rate and breathing.</li>
+                <li><strong>Sympathetic (SNS):</strong> The "fight or flight" branch — activates in response to stress.</li>
+                <li><strong>Parasympathetic (PNS):</strong> The "rest and digest" branch — promotes relaxation and recovery.</li>
+                <li><strong>Glymphatic System:</strong> The brain's waste-clearing system, most active during deep sleep.</li>
+                <li><strong>Neuroplasticity:</strong> The brain's ability to form new neural connections and adapt.</li>
+            </ul>
+
+            <div class="info-box" style="background: var(--brand-dark); color: white;">
+                <strong>Recap:</strong> Your heart communicates with your brain more than your brain communicates with your heart. A smooth, coherent HRV = calm, focused, resilient. Erratic HRV = stressed, foggy. Coherence reduces stress hormones, improves memory, stabilizes mood & promotes better sleep. You can achieve coherence through heart-focused breathing + positive emotion + intention. Just 5–10 minutes of daily practice can produce lasting benefits.
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        // 1. Scroll Reveal Animation
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.glass-card, .navy-glass').forEach(card => {
+            if(card !== document.querySelector('.navy-glass')) {
+                observer.observe(card);
+            }
+        });
+
+        // 2. Interactive Breathing Exercise
+        const circle = document.getElementById('breathCircle');
+        const btn = document.getElementById('breathBtn');
+        let isBreathing = false;
+        let breathInterval;
+
+        btn.addEventListener('click', () => {
+            if (isBreathing) {
+                clearInterval(breathInterval);
+                circle.classList.remove('inhale', 'exhale');
+                circle.innerText = "Ready";
+                btn.innerText = "Start Breathing Exercise";
+                isBreathing = false;
+            } else {
+                isBreathing = true;
+                btn.innerText = "Stop Exercise";
+                
+                const breatheIn = () => {
+                    circle.innerText = "Breathe In...";
+                    circle.classList.remove('exhale');
+                    circle.classList.add('inhale');
+                };
+
+                const breatheOut = () => {
+                    circle.innerText = "Breathe Out...";
+                    circle.classList.remove('inhale');
+                    circle.classList.add('exhale');
+                };
+
+                breatheIn();
+                
+                let cycle = true; 
+                breathInterval = setInterval(() => {
+                    cycle = !cycle;
+                    if(cycle) {
+                        breatheIn();
+                    } else {
+                        breatheOut();
+                    }
+                }, 5000); 
+            }
+        });
+    </script>
+</body>
+</html>
